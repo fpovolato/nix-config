@@ -273,7 +273,7 @@ installed from Nixpkgs with the shared configuration
 
 `home/xhan/linux/apps.nix` installs the Linux versions of applications the
 MacBook gets from Homebrew: Discord, Obsidian, Spotify, Zed, Claude Code, tmux,
-tuios, mkcert and the browsers Brave, LibreWolf and Zen. Chromium is also
+tuios, mkcert and the browsers Brave, Firefox, LibreWolf and Zen. Chromium is also
 installed (`home/xhan/linux/chromium.nix`). Unfree packages are allowed by
 name in `modules/nixos/nixpkgs.nix`.
 

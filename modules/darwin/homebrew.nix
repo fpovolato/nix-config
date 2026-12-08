@@ -29,6 +29,10 @@
       "tuios"
       "fastfetch"
       "mkcert"
+      "rustup"
+      "opencode"
+      "herdr"
+      "ffmpeg"
     ];
 
     # ZenNotes is not in homebrew/cask; its official tap provides it.
@@ -56,11 +60,13 @@
       "chatgpt"
       "claude"
       "claude-code"
+      "codex"
       "zed"
 
       # Browsers
       "zen"
       "brave-browser"
+      "firefox"
       "librewolf"
       "helium-browser"
       # The "chromium" cask is disabled (fails the Gatekeeper check).

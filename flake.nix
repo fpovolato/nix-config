@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
+    # NixOS takes fast-moving coding agents from here (modules/nixos/nixpkgs.nix).
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     nixpkgs-darwin.url =
       "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
 
@@ -35,6 +38,7 @@
 
   outputs = {
     nixpkgs,
+    nixpkgs-unstable,
     home-manager,
     nix-darwin,
     nix-homebrew,
@@ -46,7 +50,7 @@
       system = "x86_64-linux";
       specialArgs = {
         privateFiles = nix-secrets;
-        inherit zen-browser;
+        inherit nixpkgs-unstable zen-browser;
       };
       modules = [
         home-manager.nixosModules.home-manager

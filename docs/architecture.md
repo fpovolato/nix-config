@@ -46,6 +46,8 @@ The option `nix.enable = false` preserves this arrangement.
 ## Flake Inputs
 
 - nixpkgs: nixos-26.05
+- nixpkgs-unstable: nixos-unstable, NixOS only, for the coding agents
+  (Claude Code, Codex, herdr, OpenCode); see `modules/nixos/nixpkgs.nix`
 - nixpkgs-darwin: nixpkgs-26.05-darwin
 - home-manager: release-26.05
 - nix-darwin: nix-darwin-26.05
