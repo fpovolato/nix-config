@@ -57,6 +57,9 @@ followed by Esc).
 
 The file starts from AeroSpace's default config, with:
 
+- `config-version = 2`, which drops the version 1 deprecation warning. In
+  version 2 `persistent-workspaces` no longer comes from the key bindings, so
+  it lists workspaces 1–9 explicitly; keep it in step with the bindings;
 - 8 px inner and outer gaps;
 - only the numbered workspaces 1–9 (the default letter workspaces are
   dropped);

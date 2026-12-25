@@ -87,6 +87,7 @@ macOS settings are split by purpose under `modules/darwin/`:
 - `security.nix`: authentication settings, including Touch ID for `sudo`
   through `security.pam.services.sudo_local.touchIdAuth`.
 - `homebrew.nix`: application installation.
+- `cpp.nix`: C/C++ build tools from Homebrew (see C/C++ Toolchain below).
 - `aerospace.nix`: the AeroSpace tiling window manager (see [aerospace.md](aerospace.md)).
 - `sketchybar.nix`: SketchyBar, a candidate status bar installed but not
   started (see [sketchybar.md](sketchybar.md)).
@@ -168,6 +169,31 @@ when launched graphically. See [Zed's environment documentation](https://zed.dev
 
 The macOS Homebrew configuration is located at:
 `modules/darwin/homebrew.nix`.
+
+### C/C++ Toolchain
+
+Global tools for building C and C++ projects on both hosts:
+
+- macOS (`modules/darwin/cpp.nix`): Apple Clang, `clangd`, `clang-format`
+  and `lldb` come from the Xcode Command Line Tools. Homebrew adds `cmake`,
+  `ninja`, `meson`, `pkgconf`, `ccache` and `cppcheck`. `clang-tidy` is not
+  installed: it ships only with Homebrew's keg-only `llvm`, whose compiler
+  would conflict with Apple Clang; use it from a project dev shell.
+- NixOS (`home/xhan/linux/cpp.nix`): GCC, `gnumake`, `cmake`, `ninja`,
+  `meson`, `pkg-config`, `ccache`, `clang-tools` (`clangd`, `clang-tidy`,
+  `clang-format`), `cppcheck`, `gdb`, `lldb` and `valgrind`.
+
+Libraries (Boost, fmt, GoogleTest…) are not installed globally: each project
+declares them in its own flake. The template in `templates/cpp/` provides a
+CMake + Ninja project (C++23) with a package and a dev shell for both systems:
+
+    nix flake init -t ~/nix-config#cpp
+    nix develop    # shell with cmake, ninja, clangd; add libraries in flake.nix
+    cmake -B build -G Ninja && cmake --build build
+    nix build      # reproducible build into ./result
+
+`CMAKE_EXPORT_COMPILE_COMMANDS` is on, so `clangd` finds
+`build/compile_commands.json`.
 
 ### User Environment
 

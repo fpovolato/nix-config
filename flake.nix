@@ -65,5 +65,11 @@
         ./hosts/macbook
       ];
     };
+
+    # Project templates: `nix flake init -t ~/nix-config#cpp`.
+    templates.cpp = {
+      path = ./templates/cpp;
+      description = "C++ project with CMake, Ninja and a dev shell";
+    };
   };
 }

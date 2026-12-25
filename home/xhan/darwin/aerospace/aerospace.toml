@@ -2,7 +2,14 @@
 # Based on AeroSpace's default config:
 # https://nikitabobko.github.io/AeroSpace/guide#default-config
 
+# Version 2 makes persistent-workspaces explicit (version 1 inferred it from
+# the key bindings).
+config-version = 2
+
 start-at-login = true
+
+# Workspaces that stay alive while empty: the numbered ones bound below.
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true

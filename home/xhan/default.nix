@@ -8,6 +8,7 @@
     ./common/nix-tools.nix
     ./linux/apps.nix
     ./linux/chromium.nix
+    ./linux/cpp.nix
     ./linux/ghostty.nix
     ./linux/hyprland.nix
     ./linux/quickshell.nix
